@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Douz — Porte du Sahara</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fw-bold" href="#home">🌴 Douz</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div id="navMain" class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#home">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="#places">Lieux à visiter</a></li>
+        <li class="nav-item"><a class="nav-link" href="#stay">Hébergements</a></li>
+        <li class="nav-item"><a class="nav-link" href="#evenements">Événements</a></li>
+        <li class="nav-item"><a class="nav-link btn-reserve" href="#reserve">Réservation</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="home">
+  <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="https://static-cms.routard.com/web-routard/uploads/xlarge_douz_tunisie_25595344b2.jpg" alt="Douz Sahara" class="d-block w-100">
+        <div class="carousel-caption-custom">
+          <span class="hero-subtitle">Bienvenue à</span>
+          <h1 class="hero-title">Douz</h1>
+          <p class="hero-desc">La Porte du Sahara — Entre dunes dorées et ciel infini</p>
+          <a href="#places" class="hero-btn">Explorer →</a>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="https://dynamic-media.tacdn.com/media/photo-o/2e/fe/35/62/caption.jpg?w=1400&h=1000&s=1" alt="Douz désert" class="d-block w-100">
+        <div class="carousel-caption-custom">
+          <span class="hero-subtitle">Découvrez</span>
+          <h1 class="hero-title">Le Grand Erg</h1>
+          <p class="hero-desc">Des paysages sahariens d'une beauté envoûtante</p>
+          <a href="#reserve" class="hero-btn">Réserver →</a>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="https://lp-cms-production.imgix.net/2019-06/9c516d0b0fdaf4332c9142ca780a2ece-douz.jpg" alt="Douz nuit" class="d-block w-100">
+        <div class="carousel-caption-custom">
+          <span class="hero-subtitle">Vivez</span>
+          <h1 class="hero-title">L'Aventure</h1>
+          <p class="hero-desc">Chameau, quad, festival — un voyage inoubliable</p>
+          <a href="#evenements" class="hero-btn">Voir les événements →</a>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+    </div>
+  </div>
+</header>
+
+<!-- LIEUX À VISITER -->
+<section id="places" class="section-block">
+  <div class="section-header">
+    <span class="section-tag">Découverte</span>
+    <h2 class="section-title">Lieux à Visiter</h2>
+    <p class="section-sub">Les incontournables de Douz et ses environs</p>
+  </div>
+  <div class="places-grid" id="placesList">
+    <!-- Généré par JS -->
+  </div>
+</section>
+
+<!-- Modal lieu -->
+<div class="modal fade" id="placeModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold" id="modalTitle"></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-0">
+        <img id="modalImage" src="" alt="" class="w-100" style="height:300px;object-fit:cover;">
+        <div class="p-4">
+          <p id="modalDesc" class="text-muted"></p>
+          <div id="modalInfos"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HÉBERGEMENTS & RESTAURANTS -->
+<section id="stay" class="section-block section-sand">
+  <div class="section-header">
+    <span class="section-tag">Séjour</span>
+    <h2 class="section-title">Hébergements & Restaurants</h2>
+    <p class="section-sub">Confort et authenticité au cœur du Sahara</p>
+  </div>
+
+  <div class="filter-bar" id="stayFilters">
+    <button class="filter-btn active" data-filter="all">Tout</button>
+    <button class="filter-btn" data-filter="hotel">Hôtels</button>
+    <button class="filter-btn" data-filter="restaurant">Restaurants</button>
+  </div>
+
+  <div class="hotel-list" id="stayList">
+    <!-- Généré par JS -->
+  </div>
+</section>
+
+<!-- ÉVÉNEMENTS -->
+<section id="evenements" class="section-block">
+  <div class="section-header">
+    <span class="section-tag">Agenda</span>
+    <h2 class="section-title">Événements à Douz</h2>
+    <p class="section-sub">Festivals, rallyes et traditions sahariennes</p>
+  </div>
+
+  <div class="events-carousel-wrapper">
+    <div id="eventsCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3500">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#eventsCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#eventsCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#eventsCarousel" data-bs-slide-to="2"></button>
+        <button type="button" data-bs-target="#eventsCarousel" data-bs-slide-to="3"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="images/festivale de douz.jpg" alt="Festival de Douz" class="d-block w-100 event-img">
+          <div class="event-caption">
+            <h3>Festival International du Sahara</h3>
+            <p>Chaque décembre, Douz accueille le célèbre festival qui célèbre la culture bédouine : fantasias, courses de chameaux, poésie et artisanat traditionnel.</p>
+            <span class="event-badge">Décembre</span>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="images/rallye-260116-1.jpg" alt="Rallye Douz" class="d-block w-100 event-img">
+          <div class="event-caption">
+            <h3>Rallye des Dunes</h3>
+            <p>Une course épique à travers les dunes du Grand Erg Oriental. Quads, 4x4 et motos s'affrontent sur des pistes sahariennes mythiques.</p>
+            <span class="event-badge">Janvier</span>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="images/festivale de douz2.webp" alt="Festival Douz 2" class="d-block w-100 event-img">
+          <div class="event-caption">
+            <h3>Nuits du Désert</h3>
+            <p>Soirées musicales sous les étoiles, contes bédouins, thé à la menthe et musique andalouse. Une expérience nocturne unique.</p>
+            <span class="event-badge">Toute l'année</span>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="images/Meeting-des-Montgolfieres-Tunisie.jpg" alt="Montgolfières Tunisie" class="d-block w-100 event-img">
+          <div class="event-caption">
+            <h3>Meeting de Montgolfières</h3>
+            <p>Des montgolfières colorées s'élèvent au-dessus du désert à l'aube. Un spectacle visuel extraordinaire pour petits et grands.</p>
+            <span class="event-badge">Printemps</span>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#eventsCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#eventsCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULAIRE DE RÉSERVATION -->
+<section id="reserve" class="section-block section-sand">
+  <div class="section-header">
+    <span class="section-tag">Planifiez</span>
+    <h2 class="section-title">Formulaire de Réservation</h2>
+    <p class="section-sub">Réservez votre aventure saharienne en quelques clics</p>
+  </div>
+
+  <div class="form-container">
+    <form id="reservationForm" novalidate>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="name">Nom complet *</label>
+          <input type="text" id="name" placeholder="Votre nom" required>
+          <span class="form-error">Nom requis</span>
+        </div>
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" placeholder="exemple@email.com" required>
+          <span class="form-error">Email valide requis</span>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="phone">Téléphone</label>
+          <input type="tel" id="phone" placeholder="+216 xx xxx xxx">
+        </div>
+        <div class="form-group">
+          <label for="activity">Type d'activité *</label>
+          <select id="activity" required>
+            <option value="">-- Choisir --</option>
+            <option>Balade à dos de chameau</option>
+            <option>Excursion dans le désert</option>
+            <option>Camping saharien</option>
+            <option>Quad / 4x4</option>
+            <option>Montgolfière</option>
+            <option>Festival du Sahara</option>
+          </select>
+          <span class="form-error">Activité requise</span>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="date_arrivee">Date d'arrivée *</label>
+          <input type="date" id="date_arrivee" required>
+          <span class="form-error">Date requise</span>
+        </div>
+        <div class="form-group">
+          <label for="date_depart">Date de départ *</label>
+          <input type="date" id="date_depart" required>
+          <span class="form-error">Date requise</span>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="people">Nombre d'adultes</label>
+          <input type="number" id="people" min="1" max="20" value="1">
+        </div>
+        <div class="form-group">
+          <label for="children">Nombre d'enfants</label>
+          <input type="number" id="children" min="0" max="20" value="0">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message / Demandes spéciales</label>
+        <textarea id="message" rows="3" placeholder="Informations supplémentaires, allergies, besoins particuliers..."></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Envoyer ma réservation 🐪</button>
+    </form>
+
+    <div id="confirmation" class="confirmation-box d-none">
+      <div class="conf-icon">✓</div>
+      <h3>Réservation reçue !</h3>
+      <p id="confMessage"></p>
+      <button onclick="resetForm()" class="btn-secondary-custom">Nouvelle réservation</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-logo">🌴 Douz — Porte du Sahara</div>
+    <p class="footer-desc">Guide touristique officieux de Douz, Tunisie.<br>Vivez l'aventure saharienne.</p>
+    <div class="footer-links">
+      <a href="#home">Accueil</a>
+      <a href="#places">Lieux</a>
+      <a href="#stay">Hébergements</a>
+      <a href="#evenements">Événements</a>
+      <a href="#reserve">Réservation</a>
+    </div>
+    <p class="footer-copy">Projet touristique — HTML · CSS · Bootstrap 5 · JavaScript</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
